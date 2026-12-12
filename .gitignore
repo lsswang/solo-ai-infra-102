@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+# 运行期生成的样例导出（验收报告与库保留在 runtime/）
+runtime/sample_payloads/
+runtime/sample_capture.bin
+*.db-wal
+*.db-shm

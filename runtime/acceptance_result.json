@@ -1,0 +1,492 @@
+{
+  "all_pass": true,
+  "passed": 44,
+  "total": 44,
+  "elapsed_s": 0.583,
+  "checks": [
+    {
+      "name": "空字节块整块直解返回 0 帧 0 事件",
+      "ok": true,
+      "detail": "frames=0 events=0"
+    },
+    {
+      "name": "两条流式解包器 feed(b'') 零产出且不报错",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "零长载荷哑帧（length=0）三路均解出 7 帧且载荷为空",
+      "ok": true,
+      "detail": "fast=7 pipeline=7 batch=7"
+    },
+    {
+      "name": "整块零拷贝直解与生成标准答案逐字节一致（含全部伪魔数载荷）",
+      "ok": true,
+      "detail": "解出 1200/1200，重同步事件 69"
+    },
+    {
+      "name": "整块直解的每条重同步轨迹均为失败魔数后 +1 字节",
+      "ok": true,
+      "detail": "轨迹 69 条"
+    },
+    {
+      "name": "随机切口数量 ≥ 300（实际 360 个切口）",
+      "ok": true,
+      "detail": "分片 361 段"
+    },
+    {
+      "name": "喂法矩阵【A-单次整块feed】与整块直解/标准答案逐字节相同",
+      "ok": true,
+      "detail": "1200/1200 帧"
+    },
+    {
+      "name": "喂法矩阵【A-逐字节滴流】与整块直解/标准答案逐字节相同",
+      "ok": true,
+      "detail": "1200/1200 帧"
+    },
+    {
+      "name": "喂法矩阵【A-360随机切口】与整块直解/标准答案逐字节相同",
+      "ok": true,
+      "detail": "1200/1200 帧"
+    },
+    {
+      "name": "喂法矩阵【A-13字节定长切包】与整块直解/标准答案逐字节相同",
+      "ok": true,
+      "detail": "1200/1200 帧"
+    },
+    {
+      "name": "喂法矩阵【B-单次整块feed】与整块直解/标准答案逐字节相同",
+      "ok": true,
+      "detail": "1200/1200 帧"
+    },
+    {
+      "name": "喂法矩阵【B-逐字节滴流】与整块直解/标准答案逐字节相同",
+      "ok": true,
+      "detail": "1200/1200 帧"
+    },
+    {
+      "name": "喂法矩阵【B-360随机切口】与整块直解/标准答案逐字节相同",
+      "ok": true,
+      "detail": "1200/1200 帧"
+    },
+    {
+      "name": "喂法矩阵【B-1024字节分片】与整块直解/标准答案逐字节相同",
+      "ok": true,
+      "detail": "1200/1200 帧"
+    },
+    {
+      "name": "魔数/长度字段/CRC 内部 480 个敏感切口 × 两路解包全部一致",
+      "ok": true,
+      "detail": "失败 0 处"
+    },
+    {
+      "name": "R1 CRC 坏帧紧贴合法帧：唯一 crc_mismatch 事件 + 精确 +1 轨迹 + 后帧归位",
+      "ok": true,
+      "detail": "seqs=[0, 1] trace=[(26, 27, 'crc_mismatch')]"
+    },
+    {
+      "name": "R2 坏帧声明跨度内嵌合法帧：单字节重锁救出 [0,1,2]；盲信长度跳段的危险策略仅得 [0, 2]（错杀内嵌 G1）",
+      "ok": true,
+      "detail": "本解包器=[0, 1, 2]；盲跳策略=[0, 2]"
+    },
+    {
+      "name": "R3 长度越界坏头（0xFFFFFFFF）：不分配不跳段，+1 重锁救出后续帧",
+      "ok": true,
+      "detail": "seqs=[0, 1] events=['length_overrun', 'bad_version']"
+    },
+    {
+      "name": "R4 非法版本坏头：头合法性核验拦截并 +1 重锁",
+      "ok": true,
+      "detail": "seqs=[0, 1]"
+    },
+    {
+      "name": "流式 A 逐字节处理 R2 对抗流同样救出全部内嵌/后续帧且轨迹 +1",
+      "ok": true,
+      "detail": "seqs=[0, 1, 2]"
+    },
+    {
+      "name": "流水线 B 在 R2 对抗流 37 字节切包下救出全部帧（失败回卷单字节重搜）",
+      "ok": true,
+      "detail": "seqs=[0, 1, 2] events=1"
+    },
+    {
+      "name": "重叠续传 ov128 / 路线A：重叠 17220 字节去重，1200 帧与整块直解逐字节相同且键无重复",
+      "ok": true,
+      "detail": "feed 片段 512"
+    },
+    {
+      "name": "重叠续传 ov128 / 路线B：重叠 17220 字节去重，1200 帧与整块直解逐字节相同且键无重复",
+      "ok": true,
+      "detail": "feed 片段 512"
+    },
+    {
+      "name": "重叠续传 ov256 / 路线A：重叠 35115 字节去重，1200 帧与整块直解逐字节相同且键无重复",
+      "ok": true,
+      "detail": "feed 片段 536"
+    },
+    {
+      "name": "重叠续传 ov256 / 路线B：重叠 35115 字节去重，1200 帧与整块直解逐字节相同且键无重复",
+      "ok": true,
+      "detail": "feed 片段 536"
+    },
+    {
+      "name": "事故再现：恰好半数（1000/2000）合法帧正文撞魔数被旧盲切撕毁，旧机仅完整救回无伪魔数帧；本方案 2000/2000 全收",
+      "ok": true,
+      "detail": "旧机完整=1000 碎片=3421；本方案=2000"
+    },
+    {
+      "name": "S0 上游维持正常旧版 v1：F01 准许送电，旧票 T-AC-0001 固化 v1/APPROVED",
+      "ok": true,
+      "detail": "ruling=APPROVED ticket_v=1"
+    },
+    {
+      "name": "S1 上游新录波暴露短路尖峰：审批即刻由准许切换为故障闭锁并出票",
+      "ok": true,
+      "detail": "peak=6330A decision=FAULT_LOCK"
+    },
+    {
+      "name": "S2 上游绝缘阻值骤降：独立触发故障闭锁",
+      "ok": true,
+      "detail": "insulation=0.42MΩ"
+    },
+    {
+      "name": "S3 按号回读 T-AC-0001 永远维持出票时刻 v1 与 APPROVED；回读过时旧版录波复核仍为准许（最新 v2 故障不污染旧票）",
+      "ok": true,
+      "detail": "旧票 v1 APPROVED peak=772.0；旧版复核=APPROVED"
+    },
+    {
+      "name": "S4 上游维持正常旧版，仅审批台单合 F01 检修接地锁：馈线被接地闭锁",
+      "ok": true,
+      "detail": "decision=GROUND_LOCKED lock=G-F01-AC-01"
+    },
+    {
+      "name": "S5 隔壁馈线 F02 无接地锁且配额充裕：精准获批，不被 F01 株连",
+      "ok": true,
+      "detail": "F02=APPROVED quota=2600.0/12000.0"
+    },
+    {
+      "name": "S6 仅耗空 F01 所属 AREA_A 配额：F01 暂缓送电（非故障）",
+      "ok": true,
+      "detail": "decision=QUOTA_DEFER quota=12000/12000"
+    },
+    {
+      "name": "S7 隔壁 F02 在 F01 闭锁/配额耗尽期间维持获批（隔离性）",
+      "ok": true,
+      "detail": "F02 -> 准许送电（APPROVED）：上游录波 v2 正常（峰值 752A，绝缘 31.0MΩ）；接地锁未合；片区配额 2600/12000 kW 充裕"
+    },
+    {
+      "name": "S8 故障/接地锁/配额三重叠加时优先级：上游故障闭锁 FAULT_LOCK 优先",
+      "ok": true,
+      "detail": "FAULT_LOCK"
+    },
+    {
+      "name": "S9 旧票只读：SQLite 触发器拒绝 UPDATE/DELETE，回读快照原样",
+      "ok": true,
+      "detail": "触发器信息：操作票已签出并归档，禁止修改（旧票只读） | 操作票已签出并归档，禁止删除（旧票只读）；票总数=6"
+    },
+    {
+      "name": "S10 现场条件恢复后，对正常旧版录波的复核重新为准许送电",
+      "ok": true,
+      "detail": "APPROVED"
+    },
+    {
+      "name": "基准子进程退出码为 0",
+      "ok": true,
+      "detail": "rc=0，子进程墙钟 0.32s（含造语料）"
+    },
+    {
+      "name": "35000 合法帧全部解出（A整块/A流式/B流水线计数均=35000）",
+      "ok": true,
+      "detail": "A=35000 流式=35000 B=35000"
+    },
+    {
+      "name": "单核解包墙钟 < 600ms（路线A整块，仅计解码）",
+      "ok": true,
+      "detail": "实测 40.914 ms；寻头 10.989 ms + CRC 9.352 ms"
+    },
+    {
+      "name": "实占内存高点 ru_maxrss < 128 MiB",
+      "ok": true,
+      "detail": "峰值 42.96 MiB（43988 KB）"
+    },
+    {
+      "name": "三路径解码产物 SHA256 摘要逐字节一致",
+      "ok": true,
+      "detail": "A=75725e8662fa8775… B=75725e8662fa8775…"
+    },
+    {
+      "name": "性能语料确实含密集伪魔数与坏帧干扰",
+      "ok": true,
+      "detail": "伪魔数 119315 次；坏帧 525 个"
+    },
+    {
+      "name": "重同步轨迹全部为单字节步进（性能语料 1599+ 次事件）",
+      "ok": true,
+      "detail": "台账={'crc_mismatch': 350, 'bad_version': 888, 'length_overrun': 186}"
+    }
+  ],
+  "metrics": {
+    "redline1": {
+      "corpus": {
+        "frames": 1200,
+        "wire_bytes": 117161,
+        "pseudo_magic_frames": 746,
+        "pseudo_magic_occurrences": 1968,
+        "bad_events": 27
+      },
+      "random_cuts": 360,
+      "sensitive_cuts": 480,
+      "overlap": [
+        [
+          "ov128",
+          "A",
+          512,
+          17220,
+          1200,
+          "无重无漏一致"
+        ],
+        [
+          "ov128",
+          "B",
+          512,
+          17220,
+          1200,
+          "无重无漏一致"
+        ],
+        [
+          "ov256",
+          "A",
+          536,
+          35115,
+          1200,
+          "无重无漏一致"
+        ],
+        [
+          "ov256",
+          "B",
+          536,
+          35115,
+          1200,
+          "无重无漏一致"
+        ]
+      ],
+      "accident": {
+        "total": 2000,
+        "frames_with_pseudo_magic": 1000,
+        "pseudo_occurrences": 2421,
+        "magic_total": 4421,
+        "split_segments": 4422,
+        "naive_crc_ok": 1000,
+        "naive_fragments": 3421,
+        "our_decoded": 2000
+      }
+    },
+    "redline2": {
+      "db_path": "/workspace/runtime/acceptance_approval.db",
+      "ticket_count": 6,
+      "rulings": [
+        [
+          "S0 旧版正常基线",
+          "F01",
+          1,
+          "772.0",
+          "28.50",
+          0,
+          "4200/12000",
+          "APPROVED"
+        ],
+        [
+          "S1 新版短路尖峰",
+          "F01",
+          2,
+          "6330.0",
+          "30.20",
+          0,
+          "4200/12000",
+          "FAULT_LOCK"
+        ],
+        [
+          "S2 绝缘骤降",
+          "F01",
+          2,
+          "811.0",
+          "0.42",
+          0,
+          "4200/12000",
+          "FAULT_LOCK"
+        ],
+        [
+          "S4 单合接地锁(旧版正常录波)",
+          "F01",
+          1,
+          "772.0",
+          "28.50",
+          1,
+          "4200/12000",
+          "GROUND_LOCKED"
+        ],
+        [
+          "S5 隔壁 F02 对照",
+          "F02",
+          2,
+          "752.0",
+          "31.00",
+          0,
+          "2600/12000",
+          "APPROVED"
+        ],
+        [
+          "S6 耗空甲片区配额(旧版正常录波)",
+          "F01",
+          1,
+          "772.0",
+          "28.50",
+          0,
+          "12000/12000",
+          "QUOTA_DEFER"
+        ]
+      ],
+      "ticket_readback": [
+        {
+          "ticket_no": "T-AC-0001",
+          "feeder": "F01",
+          "version": 1,
+          "decision": "APPROVED",
+          "peak": 772.0,
+          "insulation": 28.5,
+          "ground_locked": 0,
+          "quota_total": 12000.0,
+          "quota_used": 4200.0,
+          "reason": "上游录波 v1 正常（峰值 772A，绝缘 28.5MΩ）；接地锁未合；片区配额 4200/12000 kW 充裕"
+        },
+        {
+          "ticket_no": "T-AC-0002",
+          "feeder": "F01",
+          "version": 2,
+          "decision": "FAULT_LOCK",
+          "peak": 6330.0,
+          "insulation": 30.200000762939453,
+          "ground_locked": 0,
+          "quota_total": 12000.0,
+          "quota_used": 4200.0,
+          "reason": "新版/上游录波 v2 捕获短路尖峰 6330A ≥ 整定阈值 1500A"
+        },
+        {
+          "ticket_no": "T-AC-0003",
+          "feeder": "F01",
+          "version": 1,
+          "decision": "APPROVED",
+          "peak": 772.0,
+          "insulation": 28.5,
+          "ground_locked": 0,
+          "quota_total": 12000.0,
+          "quota_used": 4200.0,
+          "reason": "上游录波 v1 正常（峰值 772A，绝缘 28.5MΩ）；接地锁未合；片区配额 4200/12000 kW 充裕"
+        },
+        {
+          "ticket_no": "T-AC-0004",
+          "feeder": "F01",
+          "version": 1,
+          "decision": "GROUND_LOCKED",
+          "peak": 772.0,
+          "insulation": 28.5,
+          "ground_locked": 1,
+          "quota_total": 12000.0,
+          "quota_used": 4200.0,
+          "reason": "检修挂牌接地锁已闭合（锁具 G-F01-AC-01），禁止送电"
+        },
+        {
+          "ticket_no": "T-AC-0005",
+          "feeder": "F02",
+          "version": 2,
+          "decision": "APPROVED",
+          "peak": 752.0,
+          "insulation": 31.0,
+          "ground_locked": 0,
+          "quota_total": 12000.0,
+          "quota_used": 2600.0,
+          "reason": "上游录波 v2 正常（峰值 752A，绝缘 31.0MΩ）；接地锁未合；片区配额 2600/12000 kW 充裕"
+        },
+        {
+          "ticket_no": "T-AC-0006",
+          "feeder": "F01",
+          "version": 1,
+          "decision": "QUOTA_DEFER",
+          "peak": 772.0,
+          "insulation": 28.5,
+          "ground_locked": 0,
+          "quota_total": 12000.0,
+          "quota_used": 12000.0,
+          "reason": "所属片区 甲片区（牵引 I 段）（AREA_A）送电配额已用尽 12000/12000 kW，暂缓送电"
+        }
+      ],
+      "trigger_blocks_update_delete": true
+    },
+    "redline3": {
+      "environment": {
+        "python": "3.11.2",
+        "cpu": "pinned-to-cpu0(affinity 8->1)",
+        "cpu_count_visible": 8
+      },
+      "corpus": {
+        "good_frames_expected": 35000,
+        "wire_bytes": 6195904,
+        "wire_mib": 5.909,
+        "pseudo_magic_frames": 35000,
+        "pseudo_magic_occurrences": 119315,
+        "bad_events_in_stream": 525,
+        "build_ms": 100.53
+      },
+      "path_A_batch_zerocopy": {
+        "decoded_frames": 35000,
+        "wall_ms": 40.914,
+        "search_sync_ms": 10.989,
+        "crc_compute_ms": 9.352,
+        "search_share_pct": 54.03,
+        "crc_share_pct": 45.97,
+        "throughput_frames_per_s": 855458.5,
+        "throughput_mib_per_s": 144.42,
+        "digest_sha256": "75725e8662fa8775b59ec15f13e93f3a0372083049b5669abe20dcb2758d166e",
+        "resync_reason_counts": {
+          "crc_mismatch": 350,
+          "bad_version": 888,
+          "length_overrun": 186
+        },
+        "step_trace_all_one_byte": true
+      },
+      "path_A_stream_64k_chunks": {
+        "decoded_frames": 35000,
+        "wall_ms": 42.327,
+        "search_sync_ms": 7.076,
+        "crc_compute_ms": 11.559,
+        "digest_sha256": "75725e8662fa8775b59ec15f13e93f3a0372083049b5669abe20dcb2758d166e",
+        "step_trace_all_one_byte": true
+      },
+      "path_B_incremental_pipeline": {
+        "chunk_bytes": 4096,
+        "decoded_frames": 35000,
+        "wall_ms": 68.269,
+        "crc_compute_ms": 8.207,
+        "crc_update_calls": 72076,
+        "events": 1424,
+        "digest_sha256": "75725e8662fa8775b59ec15f13e93f3a0372083049b5669abe20dcb2758d166e"
+      },
+      "memory": {
+        "ru_maxrss_kb": 43988,
+        "ru_maxrss_mib": 42.96,
+        "limit_mib": 128,
+        "rss_before_decode_mib": 42.96
+      },
+      "redline_limits": {
+        "wall_limit_ms": 600,
+        "memory_limit_mib": 128,
+        "batch_within_600ms": true,
+        "memory_within_128mib": true,
+        "frame_count_ok": true,
+        "step_trace_one_byte_ok": true,
+        "digests_identical_all_paths": true
+      },
+      "subprocess_wall_s": 0.318
+    }
+  }
+}

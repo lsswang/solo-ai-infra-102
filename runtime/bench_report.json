@@ -1,0 +1,65 @@
+{
+  "environment": {
+    "python": "3.11.2",
+    "cpu": "pinned-to-cpu0(affinity 8->1)",
+    "cpu_count_visible": 8
+  },
+  "corpus": {
+    "good_frames_expected": 35000,
+    "wire_bytes": 6195904,
+    "wire_mib": 5.909,
+    "pseudo_magic_frames": 35000,
+    "pseudo_magic_occurrences": 119315,
+    "bad_events_in_stream": 525,
+    "build_ms": 100.53
+  },
+  "path_A_batch_zerocopy": {
+    "decoded_frames": 35000,
+    "wall_ms": 40.914,
+    "search_sync_ms": 10.989,
+    "crc_compute_ms": 9.352,
+    "search_share_pct": 54.03,
+    "crc_share_pct": 45.97,
+    "throughput_frames_per_s": 855458.5,
+    "throughput_mib_per_s": 144.42,
+    "digest_sha256": "75725e8662fa8775b59ec15f13e93f3a0372083049b5669abe20dcb2758d166e",
+    "resync_reason_counts": {
+      "crc_mismatch": 350,
+      "bad_version": 888,
+      "length_overrun": 186
+    },
+    "step_trace_all_one_byte": true
+  },
+  "path_A_stream_64k_chunks": {
+    "decoded_frames": 35000,
+    "wall_ms": 42.327,
+    "search_sync_ms": 7.076,
+    "crc_compute_ms": 11.559,
+    "digest_sha256": "75725e8662fa8775b59ec15f13e93f3a0372083049b5669abe20dcb2758d166e",
+    "step_trace_all_one_byte": true
+  },
+  "path_B_incremental_pipeline": {
+    "chunk_bytes": 4096,
+    "decoded_frames": 35000,
+    "wall_ms": 68.269,
+    "crc_compute_ms": 8.207,
+    "crc_update_calls": 72076,
+    "events": 1424,
+    "digest_sha256": "75725e8662fa8775b59ec15f13e93f3a0372083049b5669abe20dcb2758d166e"
+  },
+  "memory": {
+    "ru_maxrss_kb": 43988,
+    "ru_maxrss_mib": 42.96,
+    "limit_mib": 128,
+    "rss_before_decode_mib": 42.96
+  },
+  "redline_limits": {
+    "wall_limit_ms": 600,
+    "memory_limit_mib": 128,
+    "batch_within_600ms": true,
+    "memory_within_128mib": true,
+    "frame_count_ok": true,
+    "step_trace_one_byte_ok": true,
+    "digests_identical_all_paths": true
+  }
+}

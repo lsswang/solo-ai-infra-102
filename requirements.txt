@@ -1,0 +1,5 @@
+# 本方案仅依赖 Python 3.11 标准库（struct / zlib / sqlite3 / random /
+# hashlib / resource / subprocess / unittest 等），无需 pip 安装任何第三方包，
+# 可在无加速卡的普通工控机离线运行。
+#
+# 运行环境：Python >= 3.10（开发与验收版本 3.11.2，Linux 单核）。
